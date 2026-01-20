@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --bg-color: #030712;
+}
+
+body {
+    @apply bg-background text-white antialiased font-sans selection:bg-neon-blue selection:text-black;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(14, 165, 233, 0.08), transparent 25%), 
+        radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08), transparent 25%);
+}
+
+/* Custom Scrollbar for Cyberpunk Look */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-cyber-black;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-none border border-slate-900;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-neon-blue;
+    box-shadow: 0 0 10px #00f3ff;
+}
+
+/* Tech Grid Background Utility */
+.bg-tech-grid {
+    background-size: 50px 50px;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Glassmorphism Utilities - Updated for Dark Tech */
+.glass {
+    @apply bg-slate-900/40 backdrop-blur-md border border-white/10 shadow-lg text-white;
+}
+
+.glass-panel {
+    @apply bg-slate-950/60 backdrop-blur-xl border border-white/5 shadow-2xl;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-header {
+    @apply bg-cyber-black/80 backdrop-blur-md border-b border-white/5;
+}
+
+/* Typography Utilities */
+.font-display {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Neon Text Utilities */
+.text-neon-blue {
+    color: #00f3ff;
+    text-shadow: 0 0 5px rgba(0, 243, 255, 0.5), 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+.text-neon-purple {
+    color: #bf00ff;
+    text-shadow: 0 0 5px rgba(191, 0, 255, 0.5), 0 0 10px rgba(191, 0, 255, 0.3);
+}
+
+/* Animations */
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-glow-pulse {
+    animation: glowPulse 3s infinite alternate;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+    from { box-shadow: 0 0 5px rgba(14, 165, 233, 0.2); }
+    to { box-shadow: 0 0 20px rgba(14, 165, 233, 0.6); }
+}
